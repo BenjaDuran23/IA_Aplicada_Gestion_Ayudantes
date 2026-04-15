@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Recomendacion de Ayudantes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <main class="layout">
+      <header class="hero card reveal">
+        <p class="kicker">IA Aplicada • Matching Académico</p>
+        <h1>Gestión de Recomendación de Ayudantes</h1>
+        <p>
+          Carga tus 5 dataframes, aplica filtros y ajusta pesos para encontrar los mejores candidatos.
+          El ranking se calcula en tiempo real con trazabilidad por factor.
+        </p>
+      </header>
+
+      <section class="grid-2">
+        <article class="card reveal delay-1">
+          <h2>Carga de Dataframes</h2>
+          <p class="muted">Formato recomendado: CSV o TSV con encabezados en la primera fila.</p>
+          <div class="upload-list">
+            <label>DF1 • Ramos Inscritos por Periodo <input id="df1" type="file" accept=".csv,.tsv,.txt" /></label>
+            <label>DF2 • Alumnos con Promedio y Catálogo <input id="df2" type="file" accept=".csv,.tsv,.txt" /></label>
+            <label>DF3 • Oferta / Secciones / NRC <input id="df3" type="file" accept=".csv,.tsv,.txt" /></label>
+            <label>DF4 • Postulaciones <input id="df4" type="file" accept=".csv,.tsv,.txt" /></label>
+            <label>DF5 • Cumplimiento de Malla <input id="df5" type="file" accept=".csv,.tsv,.txt" /></label>
+          </div>
+          <div class="actions">
+            <button id="loadDemo" class="btn btn-secondary">Cargar demo</button>
+            <button id="processData" class="btn btn-primary">Procesar datos</button>
+          </div>
+          <div id="loadStatus" class="status"></div>
+        </article>
+
+        <article class="card reveal delay-2">
+          <h2>Filtros del Proceso</h2>
+          <div class="filters">
+            <label>
+              Programa
+              <select id="filterPrograma"><option value="">Todos</option></select>
+            </label>
+            <label>
+              Carrera
+              <select id="filterCarrera"><option value="">Todas</option></select>
+            </label>
+            <label>
+              Materia
+              <select id="filterMateria"><option value="">Todas</option></select>
+            </label>
+            <label>
+              Curso
+              <select id="filterCurso"><option value="">Todos</option></select>
+            </label>
+            <label>
+              NRC objetivo
+              <select id="filterNrc"><option value="">Todos</option></select>
+            </label>
+            <label>
+              Tipo ayudante
+              <select id="filterTipoAyudante"><option value="">Todos</option></select>
+            </label>
+            <label>
+              Promedio mínimo
+              <input id="filterMinPromedio" type="number" min="0" max="100" step="0.1" value="0" />
+            </label>
+          </div>
+          <div class="actions compact">
+            <button id="runRanking" class="btn btn-accent">Actualizar ranking</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="card reveal delay-3">
+        <h2>Pesos del Modelo</h2>
+        <p class="muted">Suma recomendada: 100. Si no suman 100, el sistema normaliza automáticamente.</p>
+        <div class="weights" id="weightsContainer"></div>
+        <div class="weight-total">Suma actual: <strong id="weightTotal">0</strong></div>
+      </section>
+
+      <section class="grid-2">
+        <article class="card reveal delay-4">
+          <h2>Ranking de Candidatos</h2>
+          <div class="table-wrap">
+            <table id="rankingTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>RUT</th>
+                  <th>Nombre</th>
+                  <th>Programa/Carrera</th>
+                  <th>Puntaje</th>
+                  <th>Detalle</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card reveal delay-5">
+          <h2>Mejores Filtros Sugeridos</h2>
+          <p class="muted">
+            Ranking automático de filtros con mayor poder de segmentación según completitud,
+            diversidad y separación de puntajes.
+          </p>
+          <ol id="filterInsights" class="insights"></ol>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
